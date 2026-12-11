@@ -1,0 +1,6 @@
+{
+  "name": "CampusVerse — VPPCOEVA Smart Campus",
+  "description": "Explore. Navigate. Belong. The smart campus companion, indoor wayfinding system, and ORBI AI guide for Vasantdada Patil Pratishthan's College of Engineering & Visual Arts (VPPCOEVA).",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

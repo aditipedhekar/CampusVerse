@@ -1,0 +1,1189 @@
+# CAMPUSVERSE
+## THE COMPLETE SMART CAMPUS ECOSYSTEM
+### Master Product, Design, Architecture & Development Specification
+
+Act as an award-winning product designer, senior UX/UI architect, design systems specialist, full-stack software engineer, AI engineer and technical product strategist.
+
+Your task is to DESIGN AND BUILD a complete, polished, interactive and technically organised application called **CampusVerse**.
+
+This is a serious product-development project. I do not want a basic college website, a generic dashboard, a static Figma-style interface or a collection of disconnected screens.
+
+I want a sophisticated smart-campus companion that combines:
+
+- Campus identity.
+- Digital campus discovery.
+- Indoor and outdoor wayfinding.
+- AI-powered campus assistance.
+- Student services.
+- Campus activities and events.
+- Accessibility.
+- Offline-first information access.
+
+The application is being developed for:
+
+**Vasantdada Patil Pratishthan’s College of Engineering & Visual Arts (VPPCOEVA)**
+
+Product name: **CampusVerse**
+
+Product tagline: **Explore. Navigate. Belong.**
+
+AI assistant: **ORBI**
+
+The final application should look and behave like a well-funded technology startup product, while remaining practical and realistic for an Indian educational institution.
+
+---
+
+# PART 1 — UNDERSTAND THE PRODUCT VISION
+
+CampusVerse is a unified digital campus experience.
+
+Imagine a new student entering college for the first time.
+
+They should be able to open CampusVerse and:
+
+1. Discover the campus.
+2. Find their department.
+3. Locate classrooms and laboratories.
+4. Navigate between floors.
+5. Find facilities and administrative offices.
+6. Ask ORBI for assistance.
+7. Discover events and student activities.
+8. Access student services.
+9. Save important places.
+10. Explore the college independently.
+
+The application should reduce the confusion of navigating an unfamiliar campus and bring important campus information into one accessible platform.
+
+## Target users
+
+- Existing students.
+- First-year students.
+- Faculty.
+- College staff.
+- Visitors.
+- Parents.
+
+Design the experience so that a first-time visitor can understand it without needing instructions.
+
+Do not make users complete a lengthy registration process before exploring basic campus information.
+
+---
+
+# PART 2 — REFERENCE FILES ARE THE SOURCE OF THE DESIGN
+
+I am uploading several reference assets. You must inspect and use all of them.
+
+Do not ignore these files and generate an unrelated generic design.
+
+## Reference 1: Official VPPCOEVA logo collection
+
+The uploaded ZIP contains 13 PNG logo files, including the main institutional logo and department/institution logos.
+
+Rules:
+
+- Preserve the official master logo exactly.
+- Preserve all original department logos.
+- Do not redesign, recreate, distort, stretch, crop or recolour them.
+- Use the correct department logo wherever department identity is displayed.
+- Do not invent replacement logos.
+- Do not use an unofficial variation of the institutional identity.
+
+The institutional identity must remain authoritative.
+
+CampusVerse is a separate product identity that supports the institution.
+
+## Reference 2: CampusVerse icon library — Parts 1, 2 and 3
+
+These three images define the approved iconography system.
+
+They cover:
+
+A. Navigation and Wayfinding.
+B. Academic Spaces.
+C. Campus Facilities.
+D. Safety and Emergency.
+E. Student Activities and Campus Life.
+F. Administrative and Institutional Services.
+G. Technology and Digital Facilities.
+H. App and Student Services.
+I. Transportation and Campus Infrastructure.
+
+Use these icons throughout the application wherever appropriate.
+
+Maintain:
+- Geometric 2D vector appearance.
+- Consistent stroke thickness.
+- Consistent proportions.
+- Clear outlines.
+- Refined geometry.
+- Meaningful colour application.
+- Professional labels.
+
+Do not substitute emoji for the actual icon system.
+
+If an icon is missing, create a matching icon using the same design language.
+
+## Reference 3: Official royal branding palette
+
+This is the approved VPPCOEVA colour system.
+
+Use these exact colours:
+
+| Colour | Hex code | Meaning |
+|---|---|---|
+| Imperial Navy | #0B192C | Institutional authority and structure |
+| Regal Burgundy | #581828 | Visual distinction and creative depth |
+| Antique Gold | #C5A059 | Legacy and prestige |
+| Royal Sapphire | #183A6D | Engineering and technical excellence |
+| Champagne Silk | #EAE2D3 | Editorial surfaces |
+| Ivory Parchment | #FAF7F2 | Primary background |
+
+Secondary jewel accents:
+
+- Garnet: #7A1C24
+- Burnished Bronze: #9A6B32
+- Emerald: #164A41
+- Indigo Velvet: #262254
+- Dusty Mauve: #8E5568
+- Slate Charcoal: #2B303A
+
+### Colour proportion
+
+Follow the approved 60–30–10 design principle.
+
+- 60%: Ivory Parchment and Imperial Navy as the overall visual foundation.
+- 30%: Royal Sapphire and Antique Gold.
+- 10%: Regal Burgundy and carefully selected jewel-tone accents.
+
+The colour system must remain elegant and controlled.
+
+Use Antique Gold for borders, highlights, selected indicators and decorative details, not for small low-contrast text on light backgrounds.
+
+Use Burgundy selectively.
+
+Do not introduce a new dominant colour palette.
+
+## Reference 4: CampusVerse physical signage mockups
+
+The uploaded signage designs are part of the same brand identity.
+
+Study their:
+- Typography hierarchy.
+- Directional arrows.
+- Floor identification.
+- Department identification.
+- Icon placement.
+- Information organisation.
+- Colour usage.
+- Graphic motifs.
+
+Translate this physical visual language into the mobile interface.
+
+For example:
+
+- Physical directional signs should inspire route instructions.
+- Floor directories should inspire the indoor floor selector.
+- Department signs should inspire department cards.
+- Facility signs should inspire Explore categories.
+- Entrance signage should inspire the welcome experience.
+
+Do not copy physical signboards literally into mobile screens. Adapt their design language for digital usability.
+
+## Reference 5: Actual college architectural blueprint
+
+The uploaded PDF contains actual architectural drawings.
+
+Study every relevant floor plan.
+
+Use it as the source of truth for:
+- Campus building structure.
+- Floors.
+- Rooms.
+- Corridors.
+- Entrances.
+- Staircases.
+- Lifts.
+- Department locations.
+- Facility locations.
+- Connections between spaces.
+
+Do not invent architectural details.
+
+Some blueprint labels may be difficult to read. If a location cannot be verified, label it as requiring verification.
+
+Never present invented room numbers or routes as official information.
+
+Keep campus map data separate from the UI so that it can be corrected without redesigning the application.
+
+---
+
+# PART 3 — COMPLETE TYPOGRAPHY SYSTEM
+
+Typography is a major part of the CampusVerse identity.
+
+I want typography to feel smooth, refined, balanced, premium and highly consistent throughout the entire application.
+
+Do not randomly mix fonts.
+
+Do not use different heading styles on every screen.
+
+Do not use excessively bold typography everywhere.
+
+Do not use tiny, cramped text.
+
+## Approved font family
+
+Use this exact typography combination:
+
+### 1. Space Grotesk — Primary display and heading font
+
+Use for:
+- Main page headings.
+- Section headings.
+- Large statistics.
+- Feature titles.
+- Important destination names.
+- Hero text.
+
+Preferred weights:
+- 500 Medium.
+- 600 SemiBold.
+- 700 Bold only where necessary.
+
+### 2. Inter — Primary interface and body font
+
+Use for:
+- Body text.
+- Buttons.
+- Navigation labels.
+- Search fields.
+- Forms.
+- Cards.
+- Descriptions.
+- Notifications.
+- Route instructions.
+- Supporting information.
+
+Preferred weights:
+- 400 Regular.
+- 500 Medium.
+- 600 SemiBold.
+- 700 Bold for selected emphasis.
+
+### 3. Noto Sans Devanagari — Indian language support
+
+Use for:
+- Marathi.
+- Hindi.
+- Devanagari content.
+- Mixed-language interfaces.
+
+Ensure the selected fonts have reliable loading and suitable fallback fonts.
+
+## Typography scale
+
+Establish a consistent responsive typography scale.
+
+Suggested desktop/mobile hierarchy:
+
+| Element | Desktop | Mobile |
+|---|---:|---:|
+| Hero heading | 40–48px | 30–36px |
+| Page heading | 30–36px | 25–30px |
+| Section heading | 22–26px | 20–23px |
+| Card heading | 17–20px | 16–18px |
+| Body text | 15–16px | 14–16px |
+| Supporting text | 13–14px | 12–13px |
+| Small labels | 11–12px | 11–12px |
+
+Use sensible line heights:
+- Headings: approximately 1.15–1.3.
+- Body: approximately 1.45–1.65.
+- Labels: approximately 1.3–1.4.
+
+Use consistent letter spacing.
+
+Avoid unnecessary uppercase text.
+
+Use tabular numerals for statistics, time, floor numbers and numerical information where suitable.
+
+Make the typography readable at different screen sizes.
+
+## Typography quality requirements
+
+- Use consistent font weights.
+- Maintain predictable heading hierarchy.
+- Avoid awkward line breaks.
+- Avoid text clipping.
+- Avoid inconsistent baseline alignment.
+- Maintain proper text contrast.
+- Ensure buttons and cards have balanced text spacing.
+- Prevent headings from becoming too large on small screens.
+- Ensure Marathi and Hindi text render correctly.
+
+The final application should feel typographically designed, not randomly styled.
+
+---
+
+# PART 4 — DESIGN SYSTEM
+
+Create a reusable CampusVerse design system before building the screens.
+
+## Visual direction
+
+Combine:
+- Contemporary Swiss graphic design.
+- Modern architectural wayfinding.
+- Premium technology product design.
+- Refined editorial layouts.
+- Minimalist interface design.
+- Institutional heritage.
+
+The result should be original, recognisable and sophisticated.
+
+## Design characteristics
+
+- Warm ivory surfaces.
+- Imperial navy structure.
+- Royal sapphire interaction highlights.
+- Restrained antique gold detailing.
+- Burgundy accent moments.
+- Clean geometric iconography.
+- Balanced whitespace.
+- Consistent grid and alignment.
+- Clear information hierarchy.
+
+## UI component style
+
+Create reusable:
+- Buttons.
+- Search fields.
+- Navigation bars.
+- Location cards.
+- Department cards.
+- Facility cards.
+- Event cards.
+- Information panels.
+- Map markers.
+- Floor selectors.
+- Route instruction panels.
+- Modals.
+- Dropdowns.
+- Tabs.
+- Filter controls.
+- Notifications.
+- Chat bubbles.
+- Loading states.
+- Empty states.
+- Error states.
+
+Use consistent corner radii and spacing.
+
+Do not make every element a rounded card.
+
+Use elevation and shadows sparingly.
+
+Avoid excessive glassmorphism, neon, gradients and decorative effects.
+
+## Motion and transitions
+
+The app should feel smooth.
+
+Use subtle:
+- Screen transitions.
+- Button feedback.
+- Bottom navigation transitions.
+- Map interactions.
+- Card hover states.
+- Modal animations.
+- Loading transitions.
+- ORBI chat animations.
+
+Animations must be quick and purposeful.
+
+Avoid excessive movement, bouncing and distracting effects.
+
+Respect reduced-motion preferences.
+
+---
+
+# PART 5 — APPLICATION NAVIGATION
+
+Create a responsive, mobile-first application.
+
+The primary interface should feel like a real smartphone application.
+
+Use a persistent bottom navigation with five destinations:
+
+1. Home.
+2. Explore.
+3. Navigate.
+4. Campus Life.
+5. Profile.
+
+ORBI should have a prominent but non-intrusive entry point accessible from the main interface.
+
+On desktop, adapt the layout appropriately using a sidebar or other suitable navigation pattern.
+
+Navigation must remain consistent throughout the application.
+
+---
+
+# PART 6 — ONBOARDING
+
+Create an elegant onboarding experience.
+
+### Welcome screen
+
+Display:
+- CampusVerse product identity.
+- Official VPPCOEVA logo.
+- Tagline: Explore. Navigate. Belong.
+- Short product introduction.
+- Get Started button.
+
+### Experience selection
+
+Allow:
+- Student.
+- Faculty.
+- Visitor.
+
+### Personalisation
+
+Allow selection of:
+- Department.
+- Academic year, if applicable.
+- Language.
+- Accessibility preferences.
+
+Allow skipping.
+
+Store preferences locally.
+
+Do not demand unnecessary personal data.
+
+---
+
+# PART 7 — HOME DASHBOARD
+
+Create a premium, useful and personalised home screen.
+
+Include:
+
+### Header
+- CampusVerse identity.
+- Personal greeting.
+- Profile avatar.
+- Notifications.
+
+### Main search
+
+Prominent search field:
+
+"Where do you want to go?"
+
+Search across:
+- Departments.
+- Rooms.
+- Classrooms.
+- Laboratories.
+- Offices.
+- Campus facilities.
+- Services.
+- Events.
+
+Implement actual search and filtering.
+
+### Quick actions
+
+- Find a Room.
+- Campus Map.
+- Campus Directory.
+- Events.
+- Student Services.
+- Ask ORBI.
+
+### Campus highlights
+
+Display:
+- Upcoming events.
+- Important announcements.
+- Popular destinations.
+- Useful campus updates.
+
+### Personal section
+
+Display:
+- Saved places.
+- Recent searches.
+- Recent routes.
+- Frequently visited destinations.
+
+### ORBI preview
+
+Include an elegant assistant panel:
+
+"Need help finding something? Ask ORBI."
+
+The Home screen must be carefully composed and not overcrowded.
+
+---
+
+# PART 8 — EXPLORE CAMPUS
+
+Create a dedicated campus discovery section.
+
+Use the supplied icon library.
+
+## Academic spaces
+
+- Library.
+- Reading room.
+- Study area.
+- Classrooms.
+- Lecture hall.
+- Auditorium.
+- Seminar hall.
+- Computer laboratory.
+- Electronics laboratory.
+- Physics laboratory.
+- Chemistry laboratory.
+- Mechanical workshop.
+- Research centre.
+- Faculty room.
+- Department office.
+- Examination hall.
+- Project room.
+- Innovation lab.
+- Conference room.
+- Digital library.
+
+## Campus facilities
+
+- Canteen.
+- Cafeteria.
+- Food court.
+- Café.
+- Pantry.
+- Drinking water.
+- Washrooms.
+- Gym.
+- Sports ground.
+- Indoor sports.
+- Basketball court.
+- Garden.
+- Student lounge.
+- Parking.
+- Bicycle parking.
+- Bus stop.
+- College shuttle.
+- ATM.
+- Stationery shop.
+- Photocopy centre.
+- Medical room.
+- First aid.
+- Prayer room.
+
+## Administrative and institutional services
+
+- Principal office.
+- Administration office.
+- Admission office.
+- Accounts office.
+- Examination department.
+- Placement cell.
+- Training and placement.
+- Student section.
+- Scholarship office.
+- Faculty office.
+- HR office.
+- Notice board.
+- Document submission.
+- Certificates.
+- Student helpdesk.
+- Complaint desk.
+- Feedback.
+
+## Technology and digital facilities
+
+- Wi-Fi.
+- Computer.
+- Printer.
+- Scanner.
+- Projector.
+- Smart classroom.
+- Charging station.
+- IT helpdesk.
+- Software lab.
+- Coding lab.
+- Robotics lab.
+- Electronics equipment.
+- Server room.
+- Digital access.
+
+Each destination must support:
+- Name.
+- Category.
+- Icon.
+- Description.
+- Department association, if verified.
+- Floor and room, if verified.
+- Directions.
+- Save to favourites.
+
+Use verified information wherever available.
+
+---
+
+# PART 9 — CAMPUS NAVIGATION
+
+This is one of the most important product features.
+
+Build a functional campus wayfinding experience.
+
+## Map interface
+
+Include:
+- Interactive 2D map.
+- Building markers.
+- Destination markers.
+- Search.
+- Zoom.
+- Floor selection.
+- Map/list toggle.
+- Selected location information.
+- Route display.
+
+Use the actual blueprint as the source for campus structure.
+
+Where actual map data is incomplete, clearly label demonstration content.
+
+## Indoor navigation
+
+The user should be able to:
+
+1. Select a building or campus area.
+2. Select a floor.
+3. Choose a starting location.
+4. Search for a destination.
+5. View the calculated route.
+6. Follow step-by-step instructions.
+
+## Route preferences
+
+Provide:
+- Fastest route.
+- Step-free route.
+- Lift-accessible route.
+
+Only offer options supported by the route graph.
+
+## Route instructions
+
+Display:
+- Starting location.
+- Destination.
+- Directional instructions.
+- Corridor transitions.
+- Staircase instructions.
+- Lift instructions.
+- Floor changes.
+- Distance where known.
+- Estimated time only when supported by route data.
+
+## Indoor location limitations
+
+Do not pretend that indoor GPS can identify an exact room automatically.
+
+For the prototype:
+- Allow manual selection of current location.
+- Use outdoor geolocation only when permission is granted.
+- Let users choose the floor and starting location.
+- Clearly distinguish estimated and manually selected locations.
+
+Do not require physical QR installations, beacons or extra hardware.
+
+## Route engine
+
+Build a graph-based route system.
+
+Use A* or Dijkstra.
+
+Model:
+- Rooms as destination nodes.
+- Corridors as graph connections.
+- Staircases as vertical connections.
+- Lifts as accessible vertical connections.
+- Entrances as entry nodes.
+
+Support accessibility-aware route selection.
+
+Keep the graph in a separate module.
+
+If exact route data is unavailable, use clearly labelled demonstration data rather than presenting fabricated directions as real.
+
+---
+
+# PART 10 — ORBI AI CAMPUS ASSISTANT
+
+ORBI is the intelligent guide of CampusVerse.
+
+Its personality should be:
+- Helpful.
+- Clear.
+- Friendly.
+- Intelligent.
+- Professional.
+- Concise.
+
+It should not sound robotic or childish.
+
+## Interface
+
+Create:
+- ORBI identity.
+- Chat interface.
+- Conversation history.
+- Message input.
+- Suggested prompts.
+- Quick actions.
+- Loading indicators.
+- Helpful error states.
+
+## Example questions
+
+- Where is the library?
+- How do I reach the auditorium?
+- Find the nearest washroom.
+- Where is the examination department?
+- Where is the placement cell?
+- Show me the computer laboratory.
+- What events are happening?
+- How do I reach this destination using a lift?
+
+## ORBI capabilities
+
+ORBI should:
+- Search campus data.
+- Find destinations.
+- Answer campus FAQs.
+- Explain locations.
+- Provide verified directions.
+- Help users discover facilities.
+- Find events.
+- Explain available student services.
+
+## AI accuracy rules
+
+ORBI must use campus data and route data.
+
+It must never invent:
+- Room numbers.
+- Floor numbers.
+- Department locations.
+- Directions.
+- Building connections.
+
+If information is unavailable, respond honestly and suggest an alternative.
+
+Example:
+
+"I don't have verified information about that location yet."
+
+## Gemini integration
+
+Prepare ORBI for Gemini API integration.
+
+Use a secure backend or server-side function.
+
+Never expose API keys in frontend code.
+
+If live API access is not configured, implement a working local-data assistant as a clearly identified prototype fallback.
+
+Do not pretend that a predefined-response chatbot is a fully integrated live AI assistant.
+
+---
+
+# PART 11 — CAMPUS LIFE
+
+Make CampusVerse more than a navigation application.
+
+## Events
+
+Display:
+- Event title.
+- Category.
+- Date.
+- Time.
+- Venue.
+- Description.
+- Registration action.
+
+Categories:
+- Technical events.
+- Cultural activities.
+- Sports.
+- Hackathons.
+- Workshops.
+- Seminars.
+- Guest lectures.
+- Competitions.
+- Exhibitions.
+
+## Clubs and communities
+
+Include:
+- Technical communities.
+- Student clubs.
+- Cultural activities.
+- Sports.
+- Volunteering.
+- Workshops.
+
+## Campus Quest
+
+Create a sophisticated campus exploration and gamification experience.
+
+Users can:
+- Discover locations.
+- Complete exploration challenges.
+- Earn XP.
+- Unlock achievements.
+- Track exploration progress.
+- View a leaderboard using demonstration data.
+
+Keep it elegant and mature, not childish.
+
+---
+
+# PART 12 — STUDENT SERVICES
+
+Build a central student services area.
+
+Include:
+- Student ID.
+- Academic information.
+- Examination information.
+- Scholarship information.
+- Placement information.
+- Important notices.
+- Student helpdesk.
+- Feedback.
+- Complaint desk.
+- Contact information.
+
+Use clearly labelled sample data.
+
+Do not imply access to actual student records or official college databases.
+
+Prepare clean integration points for future official systems.
+
+---
+
+# PART 13 — PROFILE AND SETTINGS
+
+Include:
+- Profile.
+- Department.
+- Academic year.
+- Saved places.
+- Recent routes.
+- Favourites.
+- Notification preferences.
+- Language selection.
+- Dark mode.
+- Accessibility settings.
+- Voice assistance.
+- Help.
+- Feedback.
+- Contact.
+- Logout.
+
+## Languages
+
+Support the interface structure for:
+- English.
+- Marathi.
+- Hindi.
+
+Implement real language switching for translated UI strings included in the prototype.
+
+Do not translate names of official institutions or departments incorrectly.
+
+## Accessibility
+
+Include:
+- Adjustable text size.
+- High contrast.
+- Reduced motion.
+- Clear focus states.
+- Keyboard navigation.
+- Screen-reader-friendly labels.
+- Accessible route options.
+- Clear touch targets.
+
+---
+
+# PART 14 — OFFLINE-FIRST EXPERIENCE
+
+CampusVerse should remain useful when internet connectivity is weak.
+
+Implement:
+- Local campus directory.
+- Cached floor information.
+- Cached map data.
+- Saved places.
+- Recent searches.
+- Recent routes.
+- Offline status indicator.
+
+Use local storage or IndexedDB for the web prototype.
+
+Structure the data layer so it can later migrate to SQLite or another suitable local database.
+
+Clearly communicate which features require internet.
+
+Live AI responses, fresh event updates and server-dependent functions should not be falsely represented as working offline.
+
+---
+
+# PART 15 — TECHNICAL ARCHITECTURE
+
+Build a modular and maintainable application.
+
+## Frontend
+
+Preferred:
+- React.
+- TypeScript.
+- Responsive design.
+- Reusable components.
+- Clean application state management.
+- Appropriate routing.
+- Accessible interactions.
+
+Use Lucide icons only when an approved CampusVerse icon is unavailable.
+
+## Backend-ready architecture
+
+Prepare for Supabase integration:
+
+- PostgreSQL.
+- Authentication.
+- Storage.
+- Realtime.
+- Edge Functions.
+
+## Suggested data entities
+
+- Users.
+- Departments.
+- Buildings.
+- Floors.
+- Rooms.
+- Facilities.
+- Campus map nodes.
+- Route connections.
+- Events.
+- Notices.
+- Saved locations.
+- User preferences.
+- Achievements.
+- FAQs.
+
+## Suggested location fields
+
+- id.
+- name.
+- category.
+- building_id.
+- floor_id.
+- department_id.
+- description.
+- icon.
+- map coordinates or position.
+- verification_status.
+
+## Suggested route connection fields
+
+- source_node.
+- destination_node.
+- distance or cost.
+- connection_type.
+- accessibility information.
+- floor transition information.
+
+## Code structure
+
+Separate:
+- Pages.
+- Components.
+- Design tokens.
+- Data.
+- Services.
+- Hooks.
+- Navigation.
+- Route engine.
+- AI integration.
+- Local persistence.
+- Types.
+
+Do not create one giant component containing the entire application.
+
+Keep the campus data independent of the UI.
+
+Add meaningful types and validation.
+
+Use reusable components and clear names.
+
+Do not expose API secrets.
+
+Do not claim a mock backend is production-ready.
+
+---
+
+# PART 16 — FUNCTIONAL ACCEPTANCE CHECKLIST
+
+Before completing the prototype, test every item.
+
+### Navigation
+- Bottom navigation works.
+- Every primary section opens.
+- Back navigation behaves correctly.
+- Desktop and mobile navigation work.
+
+### Search
+- Search returns relevant results.
+- Filters work.
+- Selecting a result opens its details.
+- Empty search states are handled.
+
+### Explore
+- Categories work.
+- Icons display correctly.
+- Destination details open.
+- Favourite actions work.
+
+### Campus navigation
+- Floor selector works.
+- Starting point selection works.
+- Destination selection works.
+- Route graph calculates routes.
+- Route instructions are displayed.
+- Accessibility preferences affect route selection.
+- Unsupported routes are handled honestly.
+
+### ORBI
+- Chat interface works.
+- Supported questions receive useful responses.
+- Campus data is used.
+- Unverified information is not invented.
+- Loading and error states work.
+
+### Campus Life
+- Events can be browsed.
+- Event details open.
+- Registration has a working prototype interaction.
+- Campus Quest progress updates.
+
+### Profile
+- Preferences can be changed.
+- Language selection works for implemented strings.
+- Dark mode works.
+- Saved locations persist.
+
+### Offline
+- Offline status is represented.
+- Cached data remains available.
+- Internet-dependent features are identified.
+
+### Visual quality
+- No broken images.
+- No missing logos.
+- No font inconsistencies.
+- No text clipping.
+- No overlapping elements.
+- No awkward spacing.
+- No inconsistent button sizes.
+- No random colours.
+- No inconsistent icons.
+- No horizontal overflow on mobile.
+
+Every visible control must have a meaningful action.
+
+Do not leave decorative buttons pretending to be functional.
+
+---
+
+# PART 17 — FINAL VISUAL QUALITY STANDARD
+
+The final result must feel like a complete, unified product.
+
+I want:
+- Beautiful typography.
+- Smooth interactions.
+- Excellent spacing.
+- Balanced composition.
+- Consistent iconography.
+- Premium colour usage.
+- Clear navigation.
+- Professional map design.
+- Thoughtful empty states.
+- Consistent components.
+- Responsive layouts.
+- Realistic campus information.
+
+The application should feel carefully art-directed.
+
+Do not overdecorate it.
+
+Do not sacrifice usability for appearance.
+
+Do not simplify the application into only a landing page.
+
+Do not stop after implementing the home screen.
+
+---
+
+# PART 18 — IMPLEMENTATION INSTRUCTIONS
+
+Follow this process without stopping at a design preview.
+
+1. Inspect all uploaded reference assets.
+2. Establish the complete design system.
+3. Establish typography and colour tokens.
+4. Establish reusable components.
+5. Establish the data model.
+6. Build the complete application structure.
+7. Implement all main screens.
+8. Implement the interactions.
+9. Implement the route engine and demonstration campus data.
+10. Implement ORBI's local-data fallback and secure AI integration points.
+11. Implement local persistence.
+12. Test the complete application.
+13. Fix visual and functional issues.
+14. Check responsiveness and accessibility.
+15. Present the completed running prototype.
+
+If an asset cannot be read, do not silently replace it with an invented version.
+
+If campus information is unclear, label it for verification.
+
+If a feature cannot be fully integrated in the current environment, build the most complete honest prototype possible and explain the remaining integration requirement.
+
+Do not stop to ask me to approve every individual screen. Make coherent design decisions based on this specification and complete the first full prototype.
+
+---
+
+# FINAL PRODUCT VISION
+
+CampusVerse should bring together:
+
+**INSTITUTIONAL IDENTITY + CAMPUS DISCOVERY + WAYFINDING + AI ASSISTANCE + STUDENT EXPERIENCE.**
+
+The physical signage, digital interface, campus icons, department identities, typography and colour system must all feel like one unified brand.
+
+Build this as a serious, polished, extensible smart-campus product—not a college project with a fancy interface.
+
+**My expectation: a complete, smooth, visually consistent and genuinely interactive CampusVerse prototype, with every major feature represented and the core interactions actually working.**
