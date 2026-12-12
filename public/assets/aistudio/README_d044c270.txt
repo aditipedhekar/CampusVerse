@@ -1,0 +1,8 @@
+CAMPUS ATLAS — WALKTHROUGH + MOBILE EDITION
+Complete cumulative update. Extract this archive into your existing campus-atlas project and merge/replace its src and public folders. Keep public/campus.glb (R14), src/main.jsx, package.json and node_modules. No new npm packages.
+
+First-person controls: WASD to move; drag or swipe to look; E opens/closes a nearby door; R climbs up; F climbs down; G approaches a reachable staircase. You can also walk onto a modeled stair flight for assisted movement. An initial guide and on-screen interaction buttons are included. On touch devices, hold the directional buttons and swipe the 3D view. The 151 room nameplates appear in isolated floor / exploded / walkthrough views, with a manual toggle. Five plates are inferred corridor-facing placements rather than traced door locations. Doors default closed upon entry into free walkthrough; 146 reconstructed panels, 131 gated room interior paths.
+
+Mobile: connect computer and phone to the same trusted Wi-Fi, stop the running Vite server with Ctrl+C, then run npm.cmd run dev -- --host 0.0.0.0. Open the Network URL Vite prints on the phone (not localhost). If asked, allow private-network firewall access only. For access away from that Wi-Fi, deploy a production build to an HTTPS host. Mobile performance depends on GPU/browser; no live browser/device tests were performed here.
+
+Validation: 8 JS/JSX syntax files and 19 local imports; 24 directed stair traversals / 168 intermediate segments, 131 gated paths and 151 room signs checked. Only East/West connected stairs are routed. Twenty room interiors still lack validated access. Door swing clearances, sign placements and stair geometry remain based on the model and not surveyed. No GLB changes.

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Bell,
+  Box,
   CalendarDays,
   Compass,
   FileText,
@@ -111,7 +112,23 @@ export const AppShell: React.FC<AppShellProps> = ({
             );
           })}
 
-          <div className="pt-3 mt-3 border-t border-white/10">
+          <div className="pt-3 mt-3 border-t border-white/10 space-y-1">
+            <button
+              type="button"
+              onClick={() => onSelectSection('campus_3d')}
+              className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors ${
+                activeSection === 'campus_3d'
+                  ? 'bg-[#183A6D] text-[#FAF7F2] shadow-sm'
+                  : 'text-[#EAE2D3]/80 hover:bg-white/8 hover:text-[#FAF7F2]'
+              }`}
+            >
+              <Box
+                size={20}
+                strokeWidth={1.9}
+                className={activeSection === 'campus_3d' ? 'text-[#C5A059]' : 'text-[#EAE2D3]/70'}
+              />
+              <span className="truncate">{t.nav.explore3d}</span>
+            </button>
             <button
               type="button"
               onClick={() => onSelectSection('services')}
@@ -193,6 +210,19 @@ export const AppShell: React.FC<AppShellProps> = ({
             )}
             <button
               type="button"
+              onClick={() => onSelectSection('campus_3d')}
+              aria-label={t.nav.explore3d}
+              className={`lg:hidden min-h-[36px] px-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-colors ${
+                activeSection === 'campus_3d'
+                  ? 'bg-[#0B192C] text-[#FAF7F2] border-[#C5A059] dark:bg-[#C5A059] dark:text-[#0B192C]'
+                  : 'bg-white dark:bg-[#0F2138] border-[#EAE2D3] dark:border-white/15 text-[#0B192C] dark:text-[#FAF7F2]'
+              }`}
+            >
+              <Box size={14} className={activeSection === 'campus_3d' ? '' : 'text-[#183A6D] dark:text-[#C5A059]'} />
+              <span>3D</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setNoticesOpen(true)}
               aria-label="Campus notifications"
               className="min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center hover:bg-[#EAE2D3]/60 dark:hover:bg-white/10 transition-colors relative"
@@ -212,21 +242,29 @@ export const AppShell: React.FC<AppShellProps> = ({
         </header>
 
         {/* Scrollable Page Canvas */}
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 lg:pb-12">
+        <main
+          className={
+            activeSection === 'campus_3d'
+              ? 'flex-1 w-full max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 pt-3 pb-20 lg:pb-6'
+              : 'flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 lg:pb-12'
+          }
+        >
           {children}
         </main>
       </div>
 
-      {/* Floating ORBI Trigger (Mobile / Tablet) */}
-      <button
-        type="button"
-        onClick={() => onOpenOrbi()}
-        aria-label="Ask ORBI campus assistant"
-        className="lg:hidden fixed right-4 bottom-20 z-30 min-h-[48px] px-4 rounded-full bg-[#0B192C] dark:bg-[#C5A059] text-[#FAF7F2] dark:text-[#0B192C] border border-[#C5A059]/60 shadow-lg flex items-center gap-2 active:scale-95 transition-transform"
-      >
-        <OrbiMark size={20} />
-        <span className="font-display font-semibold text-xs whitespace-nowrap">ORBI</span>
-      </button>
+      {/* Floating ORBI Trigger (Mobile / Tablet — hidden over 3D viewport dock) */}
+      {activeSection !== 'campus_3d' && (
+        <button
+          type="button"
+          onClick={() => onOpenOrbi()}
+          aria-label="Ask ORBI campus assistant"
+          className="lg:hidden fixed right-4 bottom-20 z-30 min-h-[48px] px-4 rounded-full bg-[#0B192C] dark:bg-[#C5A059] text-[#FAF7F2] dark:text-[#0B192C] border border-[#C5A059]/60 shadow-lg flex items-center gap-2 active:scale-95 transition-transform"
+        >
+          <OrbiMark size={20} />
+          <span className="font-display font-semibold text-xs whitespace-nowrap">ORBI</span>
+        </button>
+      )}
 
       {/* Mobile Persistent 5-Tab Bottom Navigation */}
       <nav

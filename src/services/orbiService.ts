@@ -7,6 +7,8 @@ import { calculateCampusRoute } from '../engine/routeEngine';
 export interface OrbiResponsePayload {
   text: string;
   mode: 'gemini_live' | 'local_fallback' | 'error';
+  modelUsed?: string;
+  fallbackUsed?: boolean;
   suggestedLocationIds?: string[];
   suggestedRoute?: {
     fromId?: string;
@@ -203,20 +205,35 @@ export async function sendOrbiMessage(
     });
 
     if (!response.ok) {
-      const errData = (await response.json().catch(() => ({}))) as { error?: string; message?: string };
+      const errData = (await response.json().catch(() => ({}))) as {
+        error?: string;
+        message?: string;
+      };
       const fallback = runLocalOrbiAssistant(message, prefs);
+      let errorDetail: string;
+      if (errData.error === 'GEMINI_NOT_CONFIGURED') {
+        errorDetail =
+          'Live Gemini API key is not configured in Settings > Secrets — answered using Local Directory Mode.';
+      } else if (errData.error === 'GEMINI_AUTH_ERROR') {
+        errorDetail =
+          'Your Gemini API key was rejected or lacks permission (check Settings > Secrets) — answered using Local Directory Mode.';
+      } else if (errData.error === 'GEMINI_QUOTA_EXCEEDED') {
+        errorDetail =
+          'All available Gemini models reached their rate limit (you can check quota in Settings > Secrets) — answered using Local Directory Mode.';
+      } else {
+        errorDetail = `Live AI temporarily unavailable (${errData.message ?? response.status}) — answered using Local Directory Mode.`;
+      }
       return {
         ...fallback,
-        errorDetail:
-          errData.error === 'GEMINI_NOT_CONFIGURED'
-            ? 'Live Gemini key not configured — answered using Local Directory Prototype Mode.'
-            : `Live AI temporarily unavailable (${errData.message ?? response.status}) — answered using Local Directory Mode.`,
+        errorDetail,
       };
     }
 
     const data = (await response.json()) as {
       reply: string;
       mode: 'gemini_live';
+      modelUsed?: string;
+      fallbackUsed?: boolean;
       suggestedLocationIds?: string[];
       suggestedRoute?: {
         fromId?: string;
@@ -228,6 +245,8 @@ export async function sendOrbiMessage(
     return {
       text: data.reply,
       mode: 'gemini_live',
+      modelUsed: data.modelUsed,
+      fallbackUsed: data.fallbackUsed,
       suggestedLocationIds: data.suggestedLocationIds,
       suggestedRoute: data.suggestedRoute,
     };

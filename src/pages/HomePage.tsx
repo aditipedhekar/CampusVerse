@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
+  Box,
   ChevronRight,
   Clock,
   Navigation,
@@ -409,6 +410,34 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
           ))}
         </div>
+      </section>
+
+      {/* Interactive 3D Campus Model Feature Card */}
+      <section className="rounded-2xl bg-white dark:bg-[#0F2138] border border-[#EAE2D3] dark:border-white/15 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <div className="w-12 h-12 rounded-xl bg-[#0B192C] dark:bg-[#183A6D] text-[#C5A059] border border-[#C5A059]/35 flex items-center justify-center shrink-0">
+            <Box size={24} strokeWidth={1.85} />
+          </div>
+          <div className="space-y-1">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9A6B32] dark:text-[#C5A059]">
+              Interactive 3D Architectural Model
+            </p>
+            <h2 className="font-display text-lg sm:text-xl font-semibold leading-snug">
+              Explore VPPCOEVA Campus in 3D
+            </h2>
+            <p className="text-xs sm:text-sm text-[#2B303A]/75 dark:text-[#EAE2D3]/75 max-w-xl">
+              Inspect all 7 floors from Ground to Roof with interactive floor cutaway, exploded stack, layer toggles, and first-person campus walkthrough.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => onSelectSection('campus_3d')}
+          className="self-start sm:self-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B192C] hover:bg-[#183A6D] dark:bg-[#C5A059] dark:hover:bg-[#d5b36d] text-[#FAF7F2] dark:text-[#0B192C] font-semibold text-sm flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>Open 3D Campus</span>
+          <ArrowRight size={16} />
+        </button>
       </section>
 
       {/* ORBI Intelligent Assistant Preview Panel */}

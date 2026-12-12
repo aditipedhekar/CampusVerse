@@ -6,6 +6,7 @@ export interface TranslationStrings {
     home: string;
     explore: string;
     navigate: string;
+    explore3d: string;
     campusLife: string;
     profile: string;
     services: string;
@@ -103,6 +104,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationStrings> = {
       home: 'Home',
       explore: 'Explore',
       navigate: 'Navigate',
+      explore3d: '3D Campus',
       campusLife: 'Campus Life',
       profile: 'Profile',
       services: 'Services',
@@ -199,6 +201,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationStrings> = {
       home: 'मुख्यपृष्ठ',
       explore: 'परिसर शोधा',
       navigate: 'मार्गदर्शन',
+      explore3d: '3D परिसर',
       campusLife: 'कॅम्पस जीवन',
       profile: 'प्रोफाईल',
       services: 'विद्यार्थी सेवा',
@@ -295,6 +298,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationStrings> = {
       home: 'होम',
       explore: 'परिसर खोजें',
       navigate: 'मार्गदर्शन',
+      explore3d: '3D परिसर',
       campusLife: 'कैंपस जीवन',
       profile: 'प्रोफ़ाइल',
       services: 'छात्र सेवाएं',

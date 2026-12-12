@@ -2,11 +2,16 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { Type } from '@google/genai';
 import { CAMPUS_LOCATIONS, FLOOR_DIRECTORY } from './src/data/campusLocations.ts';
 import { DEPARTMENTS, MASTER_INSTITUTION } from './src/data/departments.ts';
 import { CAMPUS_EVENTS, CAMPUS_NOTICES } from './src/data/campusLife.ts';
 import { calculateCampusRoute } from './src/engine/routeEngine.ts';
+import {
+  GeminiFallbackError,
+  generateWithGeminiFallback,
+  getGeminiFallbackStatus,
+} from './src/server/geminiFallback.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,69 +25,101 @@ function buildCampusKnowledgeContext(): string {
   )
     .map(
       (l) =>
-        `- [id:${l.id}] ${l.name} | Room: ${l.roomCode ?? 'N/A'} | Floor: ${l.floor} | Wing: ${l.wing} | Category: ${l.subcategory} | Hours: ${l.hours ?? 'Campus hours'} | Accessible: ${l.accessible ? 'Yes' : 'No'}`
+        `${l.id}|${l.name}|Rm:${l.roomCode ?? '-'}|F${l.floor}|${l.wing}|${l.subcategory}|${l.hours ?? 'Campus hrs'}|${l.accessible ? 'Acc' : 'Stairs'}`
     )
     .join('\n');
 
   const unverifiedRooms = CAMPUS_LOCATIONS.filter(
     (l) => l.verificationStatus !== 'verified_blueprint'
   )
-    .map((l) => `- [id:${l.id}] ${l.name} (REQUIRES ON-SITE VERIFICATION: ${l.description})`)
+    .map((l) => `${l.id}|${l.name}|UNVERIFIED: ${l.description}`)
     .join('\n');
 
   const deptList = DEPARTMENTS.map(
-    (d) => `- ${d.code}: ${d.name} (${d.faculty}, Floors: ${d.primaryFloors.join(', ') || 'Separate/Verify'}) — ${d.verificationNote}`
+    (d) => `${d.code}:${d.name}(${d.faculty},F:${d.primaryFloors.join(',') || 'Verify'})`
   ).join('\n');
 
   const floorSummary = FLOOR_DIRECTORY.map(
-    (f) => `- Floor ${f.floor} (${f.label}): ${f.summary}`
+    (f) => `F${f.floor}(${f.label}): ${f.summary}`
   ).join('\n');
 
   const eventsList = CAMPUS_EVENTS.map(
-    (e) => `- ${e.title} (${e.category}) on ${e.date} at ${e.time}, Venue: ${e.venueName} [sample prototype event]`
+    (e) => `${e.title}[${e.category}] ${e.date} ${e.time} @ ${e.venueName} (sample)`
   ).join('\n');
 
   const noticesList = CAMPUS_NOTICES.map(
-    (n) => `- ${n.title} (${n.category}, ${n.date}): ${n.summary} [sample notice]`
+    (n) => `${n.title}[${n.category},${n.date}]: ${n.summary} (sample)`
   ).join('\n');
 
-  return `
-INSTITUTION: ${MASTER_INSTITUTION.fullName} (${MASTER_INSTITUTION.shortName}), Established ${MASTER_INSTITUTION.established}
-ADDRESS: ${MASTER_INSTITUTION.address}
-BLUEPRINT CERTIFICATION: ${MASTER_INSTITUTION.blueprintApproval}
-
+  return `INSTITUTION: ${MASTER_INSTITUTION.fullName} (${MASTER_INSTITUTION.shortName}), Est. ${MASTER_INSTITUTION.established}, ${MASTER_INSTITUTION.address}.
 FLOORS:
 ${floorSummary}
 
-VERIFIED LOCATIONS (FROM ARCHITECTURAL BLUEPRINT):
+VERIFIED ROOMS (id|name|room|floor|wing|type|hours|access):
 ${verifiedRooms}
 
-LOCATIONS REQUIRING VERIFICATION (NEVER INVENT ROOM NUMBERS FOR THESE):
+UNVERIFIED (DO NOT INVENT ROOM NUMBERS):
 ${unverifiedRooms}
 
 DEPARTMENTS:
 ${deptList}
 
-VERTICAL CIRCULATION:
-- Central Lift Bank (step-free, accessible): Serves Ground Floor (0) through Sixth Floor (6), located between Central Wing and A-Wing.
-- Accessible Entrance Ramp: Ground Floor Main Entrance next to Tutorial Room 004.
-- Main Staircase A: Adjacent to Central Lift Bank (Ground to 6th).
-- B-Wing Staircase: Junction of B-Wing and Central Wing (Ground to 6th).
+CIRCULATION: Central Lift Bank (step-free, F0-F6, Central/A-Wing); Accessible Entrance Ramp (F0 next to Rm 004); Main Staircase A (by lifts, F0-F6); B-Wing Staircase (B/Central junction, F0-F6).
 
-SAMPLE UPCOMING EVENTS:
+SAMPLE EVENTS:
 ${eventsList}
 
 SAMPLE NOTICES:
-${noticesList}
-`.trim();
+${noticesList}`;
 }
 
 const CAMPUS_CONTEXT = buildCampusKnowledgeContext();
 
+function parseOrbiModelJson(rawText: string): {
+  reply?: string;
+  suggestedLocationIds?: string[];
+  routeToLocationId?: string;
+  routePreference?: string;
+} {
+  const cleaned = rawText
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  try {
+    const parsed = JSON.parse(cleaned) as Record<string, unknown>;
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return {
+        reply: typeof parsed.reply === 'string' ? parsed.reply : undefined,
+        suggestedLocationIds: Array.isArray(parsed.suggestedLocationIds)
+          ? parsed.suggestedLocationIds.filter((v): v is string => typeof v === 'string')
+          : undefined,
+        routeToLocationId:
+          typeof parsed.routeToLocationId === 'string' ? parsed.routeToLocationId : undefined,
+        routePreference:
+          typeof parsed.routePreference === 'string' ? parsed.routePreference : undefined,
+      };
+    }
+  } catch {
+    // Fall through to plain-text handling when a fallback model answered outside JSON schema
+  }
+
+  return {
+    reply:
+      cleaned ||
+      "I couldn't process that right now. Please try asking about a verified campus room or facility.",
+  };
+}
+
 app.get('/api/health', (_req, res) => {
+  const fallbackStatus = getGeminiFallbackStatus();
   res.json({
     ok: true,
-    geminiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'),
+    geminiConfigured: Boolean(
+      process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'
+    ),
+    activeModel: fallbackStatus.activeModel,
+    fallbackChain: fallbackStatus.fallbackChain,
   });
 });
 
@@ -115,15 +152,6 @@ app.post('/api/orbi', async (req, res) => {
       return;
     }
 
-    const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    });
-
     const langMap: Record<string, string> = {
       en: 'English',
       mr: 'Marathi (keep official English institution/department names accurate)',
@@ -143,8 +171,8 @@ Reply language: ${replyLanguage}.
 STRICT ACCURACY RULES:
 1. ONLY use verified room numbers, floor numbers, wings, and campus data provided below.
 2. NEVER invent room numbers, floor numbers, department rooms, building connections, or timings.
-3. If the user asks about a space marked REQUIRES ON-SITE VERIFICATION or not present in the dataset, respond honestly (e.g., "I don't have verified information about that location yet.") and suggest the closest verified alternative (such as Reception 016, Seminar Hall 216, or Administration Office 011–013).
-4. If the user asks for directions or lift/step-free access to a verified room, set routeToLocationId to that location's exact id (from [id:...]) and set routePreference ('fastest', 'step_free', or 'lift_accessible').
+3. If the user asks about a space marked UNVERIFIED or not present in the dataset, respond honestly (e.g., "I don't have verified information about that location yet.") and suggest the closest verified alternative (such as Reception 016, Seminar Hall 216, or Administration Office 011–013).
+4. If the user asks for directions or lift/step-free access to a verified room, set routeToLocationId to that location's exact id (first column before |) and set routePreference ('fastest', 'step_free', or 'lift_accessible').
 5. Mention sample/demonstration status clearly when discussing sample events or notices.
 6. Keep answers crisp (2–4 concise sentences or short structured guidance).
 
@@ -158,52 +186,38 @@ ${CAMPUS_CONTEXT}`;
       ? `Recent conversation:\n${historyText}\n\nCurrent user question: ${userMessage}`
       : userMessage;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
+    const result = await generateWithGeminiFallback({
+      apiKey,
       contents: promptContents,
-      config: {
-        systemInstruction,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            reply: {
-              type: Type.STRING,
-              description: 'Concise, grounded response from ORBI.',
-            },
-            suggestedLocationIds: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
-              description: 'Up to 3 matching exact location ids from [id:...] in the knowledge base.',
-            },
-            routeToLocationId: {
-              type: Type.STRING,
-              description: 'Exact location id if user asked for directions or how to reach a place, else empty string.',
-            },
-            routePreference: {
-              type: Type.STRING,
-              description: 'One of fastest, step_free, or lift_accessible.',
-            },
+      systemInstruction,
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          reply: {
+            type: Type.STRING,
+            description: 'Concise, grounded response from ORBI.',
           },
-          required: ['reply'],
+          suggestedLocationIds: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+            description: 'Up to 3 matching exact location ids (first column before |) from the knowledge base.',
+          },
+          routeToLocationId: {
+            type: Type.STRING,
+            description:
+              'Exact location id (first column before |) if user asked for directions or how to reach a place, else empty string.',
+          },
+          routePreference: {
+            type: Type.STRING,
+            description: 'One of fastest, step_free, or lift_accessible.',
+          },
         },
+        required: ['reply'],
       },
     });
 
-    const rawText = (response.text ?? '').trim();
-    let parsed: {
-      reply?: string;
-      suggestedLocationIds?: string[];
-      routeToLocationId?: string;
-      routePreference?: string;
-    } = {};
-
-    try {
-      parsed = JSON.parse(rawText);
-    } catch {
-      parsed = { reply: rawText || "I couldn't process that right now. Please try asking about a verified campus room or facility." };
-    }
+    const parsed = parseOrbiModelJson(result.text);
 
     const validLocIds = new Set(CAMPUS_LOCATIONS.map((l) => l.id));
     const filteredIds = (parsed.suggestedLocationIds ?? [])
@@ -235,6 +249,8 @@ ${CAMPUS_CONTEXT}`;
     res.json({
       reply: `${parsed.reply ?? ''}${verifiedRouteSummary}`.trim(),
       mode: 'gemini_live',
+      modelUsed: result.modelUsed,
+      fallbackUsed: result.fallbackUsed,
       suggestedLocationIds: filteredIds,
       suggestedRoute: routeTargetId
         ? {
@@ -245,6 +261,18 @@ ${CAMPUS_CONTEXT}`;
         : undefined,
     });
   } catch (err: unknown) {
+    if (err instanceof GeminiFallbackError) {
+      console.error(
+        `[ORBI API Error] ${err.code} (${err.httpStatus}) after ${err.attempts.length} attempt(s): ${err.message}`
+      );
+      res.status(err.httpStatus).json({
+        error: err.code,
+        message: err.message,
+        attemptedModels: err.attempts.map((a) => a.model),
+      });
+      return;
+    }
+
     const message = err instanceof Error ? err.message : 'Unexpected ORBI service error.';
     console.error('[ORBI API Error]', message);
     res.status(502).json({
@@ -257,7 +285,18 @@ ${CAMPUS_CONTEXT}`;
 async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
 
+  const setGlbHeaders = (res: express.Response, filePath: string) => {
+    if (filePath.endsWith('.glb')) {
+      res.setHeader('Content-Type', 'model/gltf-binary');
+    }
+  };
+
   if (!isProd) {
+    app.use(
+      express.static(path.resolve(__dirname, 'public'), {
+        setHeaders: setGlbHeaders,
+      })
+    );
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -266,7 +305,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, { setHeaders: setGlbHeaders }));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });

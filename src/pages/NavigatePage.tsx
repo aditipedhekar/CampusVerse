@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Accessibility,
   ArrowUpDown,
+  Box,
   Compass,
   Info,
   List,
@@ -40,6 +41,7 @@ interface NavigatePageProps {
   onChangePreference: (pref: RoutePreference) => void;
   onSelectLocation: (loc: CampusLocation) => void;
   onRouteCalculated: (route: CalculatedRoute) => void;
+  onOpen3D?: (floor: number) => void;
 }
 
 export const NavigatePage: React.FC<NavigatePageProps> = ({
@@ -55,6 +57,7 @@ export const NavigatePage: React.FC<NavigatePageProps> = ({
   onChangePreference,
   onSelectLocation,
   onRouteCalculated,
+  onOpen3D,
 }) => {
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
   const [gpsMessage, setGpsMessage] = useState<string | null>(null);
@@ -168,29 +171,41 @@ export const NavigatePage: React.FC<NavigatePageProps> = ({
           </p>
         </div>
 
-        <div className="inline-flex p-1 rounded-xl bg-[#EAE2D3]/65 dark:bg-white/10 self-start">
-          <button
-            type="button"
-            onClick={() => setViewMode('map')}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
-              viewMode === 'map'
-                ? 'bg-[#0B192C] text-[#FAF7F2] dark:bg-[#C5A059] dark:text-[#0B192C]'
-                : 'text-[#2B303A] dark:text-[#EAE2D3]'
-            }`}
-          >
-            <MapIcon size={14} /> {t.navigate.mapView}
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode('list')}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
-              viewMode === 'list'
-                ? 'bg-[#0B192C] text-[#FAF7F2] dark:bg-[#C5A059] dark:text-[#0B192C]'
-                : 'text-[#2B303A] dark:text-[#EAE2D3]'
-            }`}
-          >
-            <List size={14} /> {t.navigate.listView}
-          </button>
+        <div className="flex flex-wrap items-center gap-2 self-start">
+          <div className="inline-flex p-1 rounded-xl bg-[#EAE2D3]/65 dark:bg-white/10">
+            <button
+              type="button"
+              onClick={() => setViewMode('map')}
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                viewMode === 'map'
+                  ? 'bg-[#0B192C] text-[#FAF7F2] dark:bg-[#C5A059] dark:text-[#0B192C]'
+                  : 'text-[#2B303A] dark:text-[#EAE2D3]'
+              }`}
+            >
+              <MapIcon size={14} /> {t.navigate.mapView}
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('list')}
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+                viewMode === 'list'
+                  ? 'bg-[#0B192C] text-[#FAF7F2] dark:bg-[#C5A059] dark:text-[#0B192C]'
+                  : 'text-[#2B303A] dark:text-[#EAE2D3]'
+              }`}
+            >
+              <List size={14} /> {t.navigate.listView}
+            </button>
+          </div>
+          {onOpen3D && (
+            <button
+              type="button"
+              onClick={() => onOpen3D(activeFloor)}
+              className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#0B192C] hover:bg-[#183A6D] dark:bg-[#183A6D] dark:hover:bg-[#1e4785] text-[#FAF7F2] border border-[#C5A059]/40 text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"
+            >
+              <Box size={14} className="text-[#C5A059]" />
+              <span>3D View</span>
+            </button>
+          )}
         </div>
       </div>
 

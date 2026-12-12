@@ -12,6 +12,7 @@ export type AppSection =
   | 'home'
   | 'explore'
   | 'navigate'
+  | 'campus_3d'
   | 'campus_life'
   | 'profile'
   | 'services';

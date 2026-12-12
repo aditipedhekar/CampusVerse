@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { Component, ErrorInfo, lazy, ReactNode, Suspense, useCallback, useEffect, useState } from 'react';
 import {
   AppSection,
   CalculatedRoute,
@@ -26,6 +26,55 @@ import { NavigatePage } from './pages/NavigatePage';
 import { CampusLifePage } from './pages/CampusLifePage';
 import { StudentServicesPage } from './pages/StudentServicesPage';
 import { ProfilePage } from './pages/ProfilePage';
+
+const Campus3DPage = lazy(() => import('./pages/Campus3DPage'));
+
+class Campus3DErrorBoundary extends Component<
+  { children: ReactNode; onFallback2D: () => void },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('[Campus3D] Viewer error:', error, info.componentStack);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[60vh] rounded-2xl bg-[#0B192C] text-[#FAF7F2] border border-[#C5A059]/30 p-8 flex flex-col items-center justify-center text-center gap-4">
+          <p className="font-display text-lg font-semibold">
+            3D Campus Viewer could not initialize
+          </p>
+          <p className="text-xs text-[#EAE2D3]/75 max-w-md">
+            Your browser or GPU context interrupted the 3D scene. You can retry loading the model or switch to the 2D Architectural Blueprint Map.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => this.setState({ hasError: false })}
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#C5A059] text-[#0B192C] text-xs font-semibold"
+            >
+              Retry 3D View
+            </button>
+            <button
+              type="button"
+              onClick={this.props.onFallback2D}
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-[#FAF7F2] text-xs font-semibold"
+            >
+              Open 2D Blueprint Map
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 export default function App() {
   const [prefs, setPrefs] = useState<UserPreferences>(() =>
@@ -325,6 +374,7 @@ export default function App() {
               setActiveFloor(floor);
               setActiveSection('navigate');
             }}
+            onOpen3D={() => handleSelectSection('campus_3d')}
           />
         )}
 
@@ -342,7 +392,42 @@ export default function App() {
             onChangePreference={setRoutePreference}
             onSelectLocation={(loc) => setSelectedLocation(loc)}
             onRouteCalculated={handleRouteCalculated}
+            onOpen3D={(floor) => {
+              setActiveFloor(floor);
+              handleSelectSection('campus_3d');
+            }}
           />
+        )}
+
+        {activeSection === 'campus_3d' && (
+          <Campus3DErrorBoundary onFallback2D={() => handleSelectSection('navigate')}>
+            <Suspense
+              fallback={
+                <div className="h-[calc(100dvh-10rem)] lg:h-[calc(100dvh-6.25rem)] min-h-[460px] rounded-2xl bg-[#0B192C] text-[#FAF7F2] border border-[#C5A059]/30 flex flex-col items-center justify-center gap-3">
+                  <div className="w-9 h-9 rounded-full border-2 border-[#C5A059]/30 border-t-[#C5A059] animate-spin" />
+                  <p className="font-display text-sm font-semibold">
+                    Preparing 3D Campus Model…
+                  </p>
+                  <p className="text-xs text-[#EAE2D3]/65">
+                    Loading Three.js viewport and VPPCOEVA campus geometry
+                  </p>
+                </div>
+              }
+            >
+              <Campus3DPage
+                prefs={prefs}
+                activeFloor={activeFloor}
+                onChangeFloor={setActiveFloor}
+                onSelectLocation={(loc) => setSelectedLocation(loc)}
+                onNavigateToLocation={(loc) => handleNavigateToLocation(loc)}
+                onOpen2DMap={(floor) => {
+                  setActiveFloor(floor);
+                  handleSelectSection('navigate');
+                }}
+                onOpenExplore={() => handleSelectSection('explore')}
+              />
+            </Suspense>
+          </Campus3DErrorBoundary>
         )}
 
         {activeSection === 'campus_life' && (

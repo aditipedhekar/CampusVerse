@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
+  Box,
   CheckCircle2,
   Navigation,
   Search,
@@ -30,6 +31,7 @@ interface ExplorePageProps {
   onSelectLocation: (loc: CampusLocation) => void;
   onNavigateToLocation: (loc: CampusLocation) => void;
   onOpenFloorMap: (floor: number) => void;
+  onOpen3D?: () => void;
 }
 
 export const ExplorePage: React.FC<ExplorePageProps> = ({
@@ -40,6 +42,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
   onSelectLocation,
   onNavigateToLocation,
   onOpenFloorMap,
+  onOpen3D,
 }) => {
   const [activeTab, setActiveTab] = useState<ExploreTab>(
     (initialTab as ExploreTab) || 'all'
@@ -115,13 +118,25 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="space-y-1.5">
-        <h1 className="font-display text-3xl font-semibold tracking-tight">
-          {t.explore.title}
-        </h1>
-        <p className="text-sm text-[#2B303A]/80 dark:text-[#EAE2D3]/75 max-w-2xl">
-          {t.explore.subtitle}
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-3xl font-semibold tracking-tight">
+            {t.explore.title}
+          </h1>
+          <p className="text-sm text-[#2B303A]/80 dark:text-[#EAE2D3]/75 max-w-2xl">
+            {t.explore.subtitle}
+          </p>
+        </div>
+        {onOpen3D && (
+          <button
+            type="button"
+            onClick={onOpen3D}
+            className="self-start sm:self-auto min-h-[42px] px-4 py-2 rounded-xl bg-[#0B192C] hover:bg-[#183A6D] dark:bg-[#C5A059] dark:hover:bg-[#d5b36d] text-[#FAF7F2] dark:text-[#0B192C] text-xs font-semibold flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Box size={15} />
+            <span>Explore in 3D</span>
+          </button>
+        )}
       </div>
 
       {/* Category Filter Rail */}
